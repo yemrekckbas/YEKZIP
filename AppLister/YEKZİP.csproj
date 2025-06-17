@@ -1,0 +1,99 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows7.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+		<EnableXamlC>true</EnableXamlC>
+		<PublishReadyToRun>true</PublishReadyToRun>
+		<ApplicationIcon>Resources\YEKZİP.ico</ApplicationIcon>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Remove="add.png" />
+		<None Remove="BackIcon.png" />
+		<None Remove="delete.png" />
+		<None Remove="extract.png" />
+		<None Remove="find.png" />
+		<None Remove="info.png" />
+		<None Remove="repair.png" />
+		<None Remove="Resources\YEKZİP.ico" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<COMReference Include="IWshRuntimeLibrary">
+			<WrapperTool>tlbimp</WrapperTool>
+			<VersionMinor>0</VersionMinor>
+			<VersionMajor>1</VersionMajor>
+			<Guid>f935dc20-1cf0-11d0-adb9-00c04fd58a0b</Guid>
+			<Lcid>0</Lcid>
+			<Isolated>false</Isolated>
+			<EmbedInteropTypes>true</EmbedInteropTypes>
+		</COMReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="LZMA-SDK" Version="22.1.1" />
+		<PackageReference Include="SharpCompress" Version="0.39.0" />
+		<PackageReference Include="Squid-Box.SevenZipSharp" Version="1.6.2.24" />
+		<PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.0-preview.4.25258.110" />
+		<PackageReference Include="System.Security.Permissions" Version="10.0.0-preview.4.25258.110" />
+		<PackageReference Include="System.Drawing.Common" Version="10.0.0-preview.4.25258.110" />
+		<PackageReference Include="WindowsAPICodePackShell" Version="8.0.8" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Resource Include="Resources\YEKZİP.ico">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="add.png" />
+		<Resource Include="BackIcon.png" />
+		<Resource Include="delete.png" />
+		<Resource Include="extract.png" />
+		<Resource Include="find.png" />
+		<Resource Include="info.png" />
+		<Resource Include="repair.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Update="Properties\Resources.Designer.cs">
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+			<DependentUpon>Resources.resx</DependentUpon>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Update="Properties\Resources.resx">
+			<Generator>ResXFileCodeGenerator</Generator>
+			<LastGenOutput>Resources.Designer.cs</LastGenOutput>
+		</EmbeddedResource>
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="7z.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\add.png">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\delete.png">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\extract.png">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\find.png">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\info.png">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</None>
+		<None Update="Resources\repair.png">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,159 @@
+﻿<Window x:Class="YEKZİP.ArchiveWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:YEKZİP"
+        mc:Ignorable="d"
+        Title="Arşiv Oluşturma"
+        Height="600" Width="600"
+        Background="#F0F0F0"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Icon="pack://application:,,,/Resources/YEKZİP.ico">
+    <DockPanel>
+        <!-- Alt butonlar -->
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,10">
+            <Button Content="Tamam" Width="80" Margin="5,0,0,0" Click="OkButton_Click"/>
+            <Button Content="İptal" Width="80" Margin="5,0,0,0" Click="CancelButton_Click"/>
+            <Button Content="Yardım" Width="80" Margin="5,0,5,0" Click="HelpButton_Click"/>
+        </StackPanel>
+
+        <!-- Ana panel -->
+        <Grid Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="1.5*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Sol panel -->
+            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                <!-- Arşiv adı -->
+                <Label Content="Arşiv adı:"/>
+                <DockPanel Margin="0,0,0,10">
+                    <Button Content="Gözat..." Width="80" DockPanel.Dock="Right" Margin="5,0,0,0" Click="GozatButton_Click"/>
+                    <ComboBox x:Name="ArchiveNameComboBox" IsEditable="True" Text="YeniArsiv.yek" Margin="0,0,0,10"/>
+                </DockPanel>
+
+                <!-- Arşiv biçimi -->
+                <Label Content="Arşiv biçimi:"/>
+                <ComboBox x:Name="ArchiveFormatComboBox" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,0,10">
+                    <ComboBoxItem Content=".yek" IsSelected="True"/>
+                    <ComboBoxItem Content=".zip"/>
+                </ComboBox>
+
+                <!-- Sıkıştırma yöntemi -->
+                <Label Content="Sıkıştırma yöntemi:"/>
+                <ComboBox x:Name="ArchiveCompressionMethodComboBox" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,0,10"
+                          ToolTip="ZIP formatı seçildiğinde sıkıştırma yöntemi devre dışı bırakılır, çünkü ZIP yalnızca kendi sıkıştırma algoritmasını kullanır.">
+                    <ComboBoxItem Content="LZMA"/>
+                    <ComboBoxItem Content="LZMA2" IsSelected="True"/>
+                </ComboBox>
+
+                <!-- Sıkıştırma düzeyi -->
+                <Label Content="Sıkıştırma düzeyi:"/>
+                <ComboBox x:Name="ArchiveCompressionLevelComboBox" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,0,10"
+                          ToolTip="Daha yüksek düzeyler daha iyi sıkıştırma sağlar ancak daha fazla zaman alır.">
+                    <ComboBoxItem Content="En Hızlı"/>
+                    <ComboBoxItem Content="Hızlı"/>
+                    <ComboBoxItem Content="Normal"/>
+                    <ComboBoxItem Content="Yüksek"/>
+                    <ComboBoxItem Content="Çok Yüksek" IsSelected="True"/>
+                </ComboBox>
+
+                <!-- Sözlük boyutu -->
+                <Label Content="Sözlük boyutu:"/>
+                <ComboBox x:Name="ArchiveDictionarySizeComboBox" IsEditable="False" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,0,10"
+                          ToolTip="Küçük dosyalar için 4 MB - 16 MB, büyük dosyalar için 32 MB - 256 MB önerilir. 124 KB'lık dosyalar için 128 MB idealdir. Büyük sözlük boyutları daha fazla bellek gerektirir.">
+                    <ComboBoxItem Content="4 MB"/>
+                    <ComboBoxItem Content="8 MB"/>
+                    <ComboBoxItem Content="16 MB"/>
+                    <ComboBoxItem Content="32 MB"/>
+                    <ComboBoxItem Content="64 MB"/>
+                    <ComboBoxItem Content="128 MB" IsSelected="True"/>
+                    <ComboBoxItem Content="256 MB"/>
+                </ComboBox>
+
+                <!-- Sözcük boyutu -->
+                <Label Content="Sözcük boyutu:"/>
+                <ComboBox x:Name="WordSizeComboBox" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,0,10"
+                          ToolTip="Daha yüksek değerler (örn. 273) daha iyi sıkıştırma sağlar ancak daha fazla CPU kullanır. Önerilen: 128 veya 273.">
+                    <ComboBoxItem Content="5"/>
+                    <ComboBoxItem Content="32"/>
+                    <ComboBoxItem Content="128"/>
+                    <ComboBoxItem Content="273" IsSelected="True"/>
+                </ComboBox>
+
+                <!-- Eşleşme bulucu -->
+                <Label Content="Eşleşme bulucu:"/>
+                <ComboBox x:Name="MatchFinderComboBox" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,0,10"
+                          ToolTip="BT5 en iyi sıkıştırmayı sağlar ancak daha yavaştır. BT4 dengeli, BT2 ise hızlıdır.">
+                    <ComboBoxItem Content="BT2"/>
+                    <ComboBoxItem Content="BT4"/>
+                    <ComboBoxItem Content="BT5" IsSelected="True"/>
+                </ComboBox>
+
+                <!-- İşlemci sayısı -->
+                <Label Content="İşlemci sayısı:"/>
+                <ComboBox x:Name="ThreadCountComboBox" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,0,10">
+                    <ComboBoxItem Content="Otomatik" IsSelected="True"/>
+                    <ComboBoxItem Content="1"/>
+                    <ComboBoxItem Content="2"/>
+                    <ComboBoxItem Content="4"/>
+                    <ComboBoxItem Content="8"/>
+                </ComboBox>
+
+                
+                
+            </StackPanel>
+
+            <!-- Sağ panel -->
+            <StackPanel Grid.Column="1">
+                <!-- Katı arşiv -->
+                <CheckBox x:Name="SolidArchiveCheckBox" Content="Katı arşiv oluştur" Margin="0,0,0,10" Checked="SolidArchiveCheckBox_Checked" Unchecked="SolidArchiveCheckBox_Unchecked"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <Label Content="Katı blok boyutu:"/>
+                    <ComboBox x:Name="SolidBlockSizeComboBox" Width="100" IsEnabled="False" HorizontalContentAlignment="Left" VerticalContentAlignment="Center">
+                        <ComboBoxItem Content="10 MB"/>
+                        <ComboBoxItem Content="20 MB"/>
+                        <ComboBoxItem Content="40 MB"/>
+                        <ComboBoxItem Content="64 MB"/>
+                        <ComboBoxItem Content="128 MB"/>
+                        <ComboBoxItem Content="256 MB" IsSelected="True"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <!-- Parçalara böl -->
+                <CheckBox x:Name="SplitArchiveCheckBox" Content="Parçalara böl" Margin="0,0,0,10" Checked="SplitArchiveCheckBox_Checked" Unchecked="SplitArchiveCheckBox_Unchecked"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <ComboBox x:Name="SplitSizeComboBox" Width="100" IsEnabled="False" HorizontalContentAlignment="Left" VerticalContentAlignment="Center">
+                        <ComboBoxItem Content="10 MB"/>
+                        <ComboBoxItem Content="100 MB" IsSelected="True"/>
+                        <ComboBoxItem Content="1000 MB"/>
+                    </ComboBox>
+                </StackPanel>
+
+               
+
+                <!-- Arşivleme seçenekleri -->
+                <GroupBox Header="Arşivleme Seçenekleri">
+                    <StackPanel Margin="10">
+                        <CheckBox x:Name="DeleteAfterArchiveCheckBox" Content="Arşivleme sonrasında dosyaları sil" Margin="0,0,0,5"/>
+                        <CheckBox x:Name="TestArchiveCheckBox" Content="Arşivlenmiş dosyaları sına" Margin="0,0,0,5"/>
+                        <CheckBox x:Name="KeepDirectoryStructureCheckBox" Content="Klasör yapısını koru" Margin="0,0,0,5" IsChecked="True"/>
+                        <CheckBox x:Name="StoreFileTimeCheckBox" Content="Dosya zaman bilgisini sakla" Margin="0,0,0,5" IsChecked="True"/>
+                    </StackPanel>
+                </GroupBox>
+                <Label Content="Hash algoritması:"/>
+                <ComboBox x:Name="HashAlgorithmComboBox" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="0,0,0,10" SelectionChanged="HashAlgorithmComboBox_SelectionChanged">
+                    <ComboBoxItem Content="SHA256" IsSelected="True"/>
+                    <ComboBoxItem Content="SHA512"/>
+                    <ComboBoxItem Content="MD5"/>
+                    <ComboBoxItem Content="SHA1"/>
+                </ComboBox>
+
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</Window>

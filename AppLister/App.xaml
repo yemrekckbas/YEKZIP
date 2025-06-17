@@ -1,0 +1,11 @@
+﻿<Application x:Class="YEKZİP.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:YEKZİP"
+             Startup="Application_Startup"
+             ShutdownMode="OnExplicitShutdown">
+    <!-- Pencereler manuel kapatılınca uygulama sonlansın -->
+    <Application.Resources>
+        <!-- Resources (varsa) buraya eklenir -->
+    </Application.Resources>
+</Application>
